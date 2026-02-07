@@ -47,20 +47,20 @@ if driverV2, ok := driver.(types.DriverV2); ok {
 
 ## Supported Vendors
 
-| Vendor | CLI | SNMP | NETCONF | gNMI | Status |
-|--------|-----|------|---------|------|--------|
-| [[V-SOL|Vendor-VSOL]] | Yes | Yes | - | - | Full |
-| [[Huawei|Vendor-Huawei]] | Yes | Yes | - | - | Full |
-| ZTE | Yes | Yes | - | - | Supported |
-| Nokia | - | - | Yes | Yes | Supported |
-| Cisco | - | - | Yes | Yes | Supported |
-| Juniper | - | - | Yes | Yes | Supported |
-| Adtran | - | - | Yes | - | Supported |
-| Calix | Yes | - | Yes | - | Supported |
-| DZS | Yes | Yes | - | - | Supported |
-| FiberHome | Yes | Yes | - | - | Supported |
-| C-Data | Yes | Yes | - | - | Supported |
-| Ericsson | - | - | Yes | - | Supported |
+| Vendor | CLI | SNMP | NETCONF | gNMI | Status | Docs |
+|--------|-----|------|---------|------|--------|------|
+| V-SOL | Yes | Yes | - | - | Full | [Details](Vendor-VSOL) |
+| Huawei | Yes | Yes | - | - | Full | [Details](Vendor-Huawei) |
+| ZTE | Yes | Yes | - | - | Supported | - |
+| Nokia | - | - | Yes | Yes | Supported | - |
+| Cisco | - | - | Yes | Yes | Supported | - |
+| Juniper | - | - | Yes | Yes | Supported | - |
+| Adtran | - | - | Yes | - | Supported | - |
+| Calix | Yes | - | Yes | - | Supported | - |
+| DZS | Yes | Yes | - | - | Supported | - |
+| FiberHome | Yes | Yes | - | - | Supported | - |
+| C-Data | Yes | Yes | - | - | Supported | - |
+| Ericsson | - | - | Yes | - | Supported | - |
 
 ## Documentation
 
