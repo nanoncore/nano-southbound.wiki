@@ -63,9 +63,9 @@ type DriverV2 interface {
     SetPortState(ctx context.Context, port string, enabled bool) error
 
     // VLAN Management
-    ListVLANs(ctx context.Context) ([]VLAN, error)
-    GetVLAN(ctx context.Context, vlanID int) (*VLAN, error)
-    CreateVLAN(ctx context.Context, vlan VLAN) error
+    ListVLANs(ctx context.Context) ([]VLANInfo, error)
+    GetVLAN(ctx context.Context, vlanID int) (*VLANInfo, error)
+    CreateVLAN(ctx context.Context, vlan VLANInfo) error
     DeleteVLAN(ctx context.Context, vlanID int, force bool) error
 
     // Service Ports
@@ -396,17 +396,29 @@ type ONUDiagnostics struct {
 
 ## VLAN Types
 
-### VLAN
+### VLANInfo
 
 ```go
-type VLAN struct {
-    ID          int      // VLAN ID (1-4094)
-    Name        string   // VLAN name
-    Description string   // Optional description
-    TaggedPorts []string // Tagged port list
-    UntaggedPorts []string
+type VLANInfo struct {
+    ID               int                    // VLAN ID (1-4094)
+    Name             string                 // VLAN name
+    Type             string                 // VLAN type (e.g., "static", "dynamic")
+    Description      string                 // Optional description
+    ServicePortCount int                    // Number of service ports using this VLAN
+    CreatedAt        time.Time              // When the VLAN was created
+    Metadata         map[string]interface{} // Vendor-specific data (IP, MAC, ports, etc.)
 }
 ```
+
+The `Metadata` map stores vendor-specific fields that vary by OLT vendor. For V-SOL, this includes:
+
+| Key | Type | Description |
+|-----|------|-------------|
+| `ip_address` | string | IP address with CIDR (e.g., `10.0.0.254/24`) |
+| `mac_address` | string | MAC address of the VLAN interface |
+| `ipv6_link_local` | string | IPv6 link-local address |
+| `tagged_ports` | []string | List of tagged port names |
+| `untagged_ports` | []string | List of untagged port names |
 
 ### ServicePort
 

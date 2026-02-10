@@ -116,6 +116,17 @@ Solution: Always use explicit line profile provisioning
 | `.7.{p}.{o}` | RX Power | STRING | `"-25.850(dBm)"` |
 | `.8.{p}.{o}` | Distance | INTEGER | meters |
 
+### VLAN Table
+
+**Base:** `1.3.6.1.4.1.37950.1.1.5.10.2.6.1`
+
+| Suffix | Description | Type | Example |
+|--------|-------------|------|---------|
+| `.1.{vid}` | VLAN ID | Gauge32 | `702` |
+| `.2.{vid}` | VLAN Name | STRING | `"cpe"` |
+| `.3.{vid}` | Tagged Ports (hex) | Hex-STRING | `"00008000"` |
+| `.4.{vid}` | Untagged Ports (hex) | Hex-STRING | `"FFFF0000"` |
+
 ### Service VLAN Table
 
 **Base:** `1.3.6.1.4.1.37950.1.1.6.1.1.8.7.1`
@@ -222,16 +233,66 @@ exit
 ### VLAN Management
 
 ```
-# Show VLANs
+# List all VLANs
 show vlan all
 
+# Show VLAN detail (returns IP, MAC, IPv6, port assignments)
+show vlan 702
+
 # Create VLAN
+configure terminal
 vlan 999
-vlan 999 name customer_999
+name customer_999
+exit
+exit
 
 # Delete VLAN
+configure terminal
 no vlan 999
+exit
 ```
+
+#### `show vlan {id}` Output Format
+
+```
+Vlan ID        : 702
+Name           : cpe
+IP Address     : 10.0.0.254/24
+IPv6 Address   :
+    Link-Local : fe80::2be:8207:1bff:fe67:3e6d
+Mac Address    : 80:07:1b:67:3e:6d
+Tagged Ports   : ge0/11
+                 xaui
+Untagged Ports :
+```
+
+#### Parser Details
+
+The `GetVLAN()` parser handles several V-SOL-specific output quirks:
+
+- **Multi-line ports**: Tagged/Untagged Ports can span multiple lines. Continuation lines are indented and contain only port names (no `:` separator).
+- **Nested IPv6**: The `IPv6 Address` field has a sub-field `Link-Local` on the next indented line.
+- **Empty fields**: Fields with no value (e.g., empty untagged ports) are stored as empty arrays in metadata.
+- **CIDR notation**: IP addresses include the subnet mask (e.g., `10.0.0.254/24`).
+
+All parsed vendor-specific fields are stored in `VLANInfo.Metadata`:
+
+| Field | Metadata Key | Description |
+|-------|-------------|-------------|
+| IP Address | `ip_address` | IP with CIDR notation |
+| Mac Address | `mac_address` | OLT interface MAC |
+| IPv6 Link-Local | `ipv6_link_local` | IPv6 link-local address |
+| Tagged Ports | `tagged_ports` | String array of port names |
+| Untagged Ports | `untagged_ports` | String array of port names |
+
+#### VLAN Enrichment (ListVLANs)
+
+`ListVLANs()` performs per-VLAN enrichment by calling `GetVLAN()` for each VLAN:
+
+1. Sends `show vlan all` to get the list of VLAN IDs
+2. For each VLAN, sends `show vlan {id}` to capture detailed fields
+3. Merges enriched data (name, type, metadata) into each `VLANInfo` entry
+4. The per-VLAN enrichment adds ~1s per VLAN but runs only during periodic config sync
 
 ---
 
@@ -297,6 +358,9 @@ snmpwalk -v 2c -c public 10.0.0.254 1.3.6.1.4.1.37950.1.1.6.1.1.3.1.7
 
 # SNMP: Line Profiles
 snmpwalk -v 2c -c public 10.0.0.254 1.3.6.1.4.1.37950.1.1.6.2.2.7.1.4
+
+# SNMP: VLAN Table
+snmpwalk -v 2c -c public 10.0.0.254 1.3.6.1.4.1.37950.1.1.5.10.2.6.1
 
 # SNMP: Service VLANs
 snmpwalk -v 2c -c public 10.0.0.254 1.3.6.1.4.1.37950.1.1.6.1.1.8.7.1.7
