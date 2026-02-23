@@ -77,6 +77,7 @@ if driverV2, ok := driver.(types.DriverV2); ok {
 
 ### Vendors
 - [[V-SOL Adapter|Vendor-VSOL]] - V-SOL V1600G series
+- [[V-SOL OMCI Wi-Fi|V-SOL-OMCI-Wi-Fi]] - OMCI Wi-Fi manager, command profiles, readback semantics
 - [[Huawei Adapter|Vendor-Huawei]] - Huawei MA5600T/MA5800-X
 - [[Vendor Comparison|Vendor-Comparison]] - Feature matrix across vendors
 
