@@ -20,6 +20,7 @@
 
 * [[Vendor Comparison|Vendor-Comparison]]
 * [[V-SOL|Vendor-VSOL]]
+* [[V-SOL OMCI Wi-Fi|V-SOL-OMCI-Wi-Fi]]
 * [[Huawei|Vendor-Huawei]]
 
 ---
