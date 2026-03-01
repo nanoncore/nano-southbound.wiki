@@ -81,6 +81,9 @@ if driverV2, ok := driver.(types.DriverV2); ok {
 - [[Huawei Adapter|Vendor-Huawei]] - Huawei MA5600T/MA5800-X
 - [[Vendor Comparison|Vendor-Comparison]] - Feature matrix across vendors
 
+### Lifecycle Operations
+- [[ONU Lifecycle Operations|ONU-Lifecycle-Operations]] - RMA, soft suspend, move, swap, multi-ONU API reference
+
 ### Development
 - [[Extending nano-southbound|Extending]] - Adding new vendor adapters
 - [[Troubleshooting]] - Common issues and solutions

@@ -4,6 +4,7 @@
 * [[Getting Started|Getting-Started]]
 * [[Architecture]]
 * [[Driver Interface|Driver-Interface]]
+* [[ONU Lifecycle Operations|ONU-Lifecycle-Operations]]
 
 ---
 
