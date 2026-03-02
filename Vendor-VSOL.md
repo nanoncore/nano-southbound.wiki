@@ -137,6 +137,26 @@ Solution: Always use explicit line profile provisioning
 | `.7.{p}.{o}.{g}` | Service VLAN | INTEGER |
 | `.8.{p}.{o}.{g}` | User VLAN | INTEGER |
 
+### PON Port Traffic Table
+
+**Base:** `1.3.6.1.4.1.37950.1.1.6.1.2.1`
+
+| Suffix | Description | Type |
+|--------|-------------|------|
+| `.6.{p}` | Input Rate (bps) | Counter |
+| `.7.{p}` | Output Rate (bps) | Counter |
+| `.8.{p}` | Input Octets | Counter64 |
+| `.9.{p}` | Output Octets | Counter64 |
+
+### ONU Traffic Table
+
+**Base:** `1.3.6.1.4.1.37950.1.1.6.1.1.5.1`
+
+| Suffix | Description | Type |
+|--------|-------------|------|
+| `.1.{p}.{o}` | Upstream Bytes | Counter64 |
+| `.2.{p}.{o}` | Downstream Bytes | Counter64 |
+
 ### Index Format
 
 ```
@@ -342,7 +362,7 @@ func (a *Adapter) isONUOnline(rxPower string) bool {
 | Phase State OID | Not available | Use RX Power instead |
 | Distance OID | Firmware dependent | May not work on all versions |
 | CPU/Memory metrics | Not available | No SNMP OIDs |
-| Traffic counters | Not available | rxBytes/txBytes not via SNMP |
+| Traffic counters | Available | PON port rate/octets and per-ONU bytes via proprietary SNMP OIDs |
 | Alarm commands | Partial | Use `show alarm summary` |
 
 ---
@@ -364,6 +384,18 @@ snmpwalk -v 2c -c public 10.0.0.254 1.3.6.1.4.1.37950.1.1.5.10.2.6.1
 
 # SNMP: Service VLANs
 snmpwalk -v 2c -c public 10.0.0.254 1.3.6.1.4.1.37950.1.1.6.1.1.8.7.1.7
+
+# SNMP: PON Port Input Octets
+snmpwalk -v 2c -c public 10.0.0.254 1.3.6.1.4.1.37950.1.1.6.1.2.1.8
+
+# SNMP: PON Port Output Octets
+snmpwalk -v 2c -c public 10.0.0.254 1.3.6.1.4.1.37950.1.1.6.1.2.1.9
+
+# SNMP: ONU Upstream Bytes
+snmpwalk -v 2c -c public 10.0.0.254 1.3.6.1.4.1.37950.1.1.6.1.1.5.1.1
+
+# SNMP: ONU Downstream Bytes
+snmpwalk -v 2c -c public 10.0.0.254 1.3.6.1.4.1.37950.1.1.6.1.1.5.1.2
 ```
 
 ---
